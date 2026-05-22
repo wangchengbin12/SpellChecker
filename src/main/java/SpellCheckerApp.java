@@ -1,3 +1,6 @@
+import java.util.List;
+import java.util.Map;
+
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -7,26 +10,20 @@ public class SpellCheckerApp {
     public static void main(String[] args) {
         logger.info("Starting SpellChecker");
 
-        SpellChecker checker = new SpellChecker(
-                "hello", "world", "java", "spell", "checker", "the", "is", "a", "test"
-        );
+        SpellChecker checker = new SpellChecker();
 
-        String text;
-        if (args.length > 0) {
-            text = String.join(" ", args);
-            logger.info("Checking text from arguments");
-        } else {
-            text = "hello world this is a tset";
-            logger.info("Checking default sample text");
-        }
+        List<String> dictionary = List.of("cat", "bat", "rat", "cart", "cut", "dog");
+        List<String> inputs = List.of("cot", "dat", "cats");
+        int maxEditDistance = 1;
 
-        logger.info("Input: {}", text);
+        Map<String, List<String>> results = checker.spellCheck(dictionary, inputs, maxEditDistance);
 
-        var misspelled = checker.findMisspelled(text);
-        if (misspelled.isEmpty()) {
-            logger.info("No misspelled words found");
-        } else {
-            logger.warn("Misspelled words: {}", misspelled);
+        for (Map.Entry<String, List<String>> entry : results.entrySet()) {
+            if (entry.getValue().isEmpty()) {
+                logger.info("{} -> []", entry.getKey());
+            } else {
+                logger.info("{} -> {}", entry.getKey(), entry.getValue());
+            }
         }
 
         logger.info("SpellChecker finished");
